@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.38.0
+
+This is a security release. It fixes CVE-2026-124286, where Erlang/OTP `ssl`
+TLS 1.2 clients accepted handshakes with no server certificate.
+
+* Changes
+  * Pin Erlang/OTP 28 (`BR2_PACKAGE_ERLANG_28=y`). nerves_system_br v1.35.x
+    defaults to Erlang/OTP 29.
+  * Download U-Boot 2018.07 from GitHub instead of `ftp.denx.de`.
+  * libp11 was updated in nerves_system_br v1.34.0. Projects using NervesKey
+    or an ATECC608 must update `nerves_key_pkcs11` to avoid a segfault on TLS
+    connections.
+
+* Package updates
+  * [nerves_system_br v1.35.5](https://github.com/nerves-project/nerves_system_br/releases/tag/v1.35.5)
+  * [Erlang/OTP 28.5.0.9](https://erlang.org/download/OTP-28.5.0.9.README.md)
+  * [Buildroot 2026.08](https://lore.kernel.org/buildroot/878q5hf0yd.fsf@dell.be.48ers.dk/T/)
+
 ## v0.37.0
 
 This is a major Erlang and Buildroot update. This updates from Erlang/OTP 27 to
